@@ -1,3 +1,5 @@
+import { HttpError } from "../utils/httpError.js";
+
 export function errorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);
 
@@ -8,6 +10,8 @@ export function errorHandler(error, req, res, next) {
       : 500;
   const message = statusCode === 404
     ? "Not found"
+    : error instanceof HttpError
+      ? error.publicMessage
     : statusCode >= 500
       ? "Internal server error"
       : "Request failed";

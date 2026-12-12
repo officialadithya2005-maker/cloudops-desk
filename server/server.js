@@ -17,12 +17,12 @@ export async function startServer({
   config = loadConfig(),
   connect = connectDatabase,
   disconnect = disconnectDatabase,
-  app = createApp(),
+  app,
   listenOnPort = listen,
   registerSignals = true,
 } = {}) {
   await connect(config.mongoUri);
-  const server = await listenOnPort(app, config.port);
+  const server = await listenOnPort(app ?? createApp(config), config.port);
   let isShuttingDown = false;
 
   const shutdown = async (signal) => {
