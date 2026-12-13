@@ -9,6 +9,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { healthRouter } from "./routes/health.js";
 import { createIncidentRouter } from "./routes/incidents.js";
 import { createServiceRouter } from "./routes/services.js";
+import { createDashboardRouter } from "./routes/dashboard.js";
 
 export function createApp(config, {
   UserModel = User,
@@ -36,6 +37,7 @@ export function createApp(config, {
   app.use("/api/auth", createAuthRouter({ config, UserModel, authDependencies }));
   app.use("/api/services", createServiceRouter({ config, UserModel, IncidentModel, ServiceModel }));
   app.use("/api/incidents", createIncidentRouter({ config, UserModel, IncidentModel, ServiceModel }));
+  app.use("/api/dashboard", createDashboardRouter({ config, UserModel, IncidentModel, ServiceModel }));
   app.use((req, res, next) => {
     const error = new Error("Not found");
     error.statusCode = 404;
