@@ -138,7 +138,7 @@ test("auth cookie helpers use matching HttpOnly, SameSite, Secure, path, and exp
     httpOnly: true,
     secure: true,
     sameSite: "none",
-    path: "/api/auth",
+    path: "/api",
     maxAge: 600000,
   });
   assert.equal(calls[1].args[0], AUTH_COOKIE_NAME);
@@ -146,7 +146,7 @@ test("auth cookie helpers use matching HttpOnly, SameSite, Secure, path, and exp
     httpOnly: true,
     secure: true,
     sameSite: "none",
-    path: "/api/auth",
+    path: "/api",
   });
 });
 

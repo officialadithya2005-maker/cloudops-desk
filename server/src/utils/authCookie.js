@@ -1,5 +1,5 @@
 export const AUTH_COOKIE_NAME = "cloudops_token";
-const AUTH_COOKIE_PATH = "/api/auth";
+const AUTH_COOKIE_PATH = "/api";
 
 function getCookieOptions(config) {
   return {

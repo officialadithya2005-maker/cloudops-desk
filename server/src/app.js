@@ -7,8 +7,14 @@ import { User } from "./models/User.js";
 import { createAuthRouter } from "./routes/auth.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { healthRouter } from "./routes/health.js";
+import { createIncidentRouter } from "./routes/incidents.js";
 
-export function createApp(config, { UserModel = User, authDependencies } = {}) {
+export function createApp(config, {
+  UserModel = User,
+  IncidentModel,
+  ServiceModel,
+  authDependencies,
+} = {}) {
   if (!config?.clientOrigin) {
     throw new Error("Application configuration must include CLIENT_ORIGIN.");
   }
@@ -27,6 +33,7 @@ export function createApp(config, { UserModel = User, authDependencies } = {}) {
   app.use(express.json({ limit: "100kb" }));
   app.use("/health", healthRouter);
   app.use("/api/auth", createAuthRouter({ config, UserModel, authDependencies }));
+  app.use("/api/incidents", createIncidentRouter({ config, UserModel, IncidentModel, ServiceModel }));
   app.use((req, res, next) => {
     const error = new Error("Not found");
     error.statusCode = 404;
