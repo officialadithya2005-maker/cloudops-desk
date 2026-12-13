@@ -8,6 +8,7 @@ import { createAuthRouter } from "./routes/auth.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { healthRouter } from "./routes/health.js";
 import { createIncidentRouter } from "./routes/incidents.js";
+import { createServiceRouter } from "./routes/services.js";
 
 export function createApp(config, {
   UserModel = User,
@@ -33,6 +34,7 @@ export function createApp(config, {
   app.use(express.json({ limit: "100kb" }));
   app.use("/health", healthRouter);
   app.use("/api/auth", createAuthRouter({ config, UserModel, authDependencies }));
+  app.use("/api/services", createServiceRouter({ config, UserModel, IncidentModel, ServiceModel }));
   app.use("/api/incidents", createIncidentRouter({ config, UserModel, IncidentModel, ServiceModel }));
   app.use((req, res, next) => {
     const error = new Error("Not found");

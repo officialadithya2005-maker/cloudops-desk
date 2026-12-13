@@ -11,6 +11,18 @@ const serviceSchema = new mongoose.Schema(
       maxlength: 120,
       unique: true,
     },
+    description: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      default: "",
+    },
+    status: {
+      type: String,
+      enum: ["Operational", "Degraded", "Maintenance"],
+      default: "Operational",
+      required: true,
+    },
   },
   { timestamps: true },
 );
