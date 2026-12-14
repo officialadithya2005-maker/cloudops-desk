@@ -101,8 +101,6 @@ Public registration creates Engineer
 
 ## Screenshots
 
-## Screenshots
-
 ### Login Page
 ![Login](screenshots/login.png)
 
