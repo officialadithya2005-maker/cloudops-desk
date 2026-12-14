@@ -98,3 +98,25 @@ The application follows a client-server architecture.
 | Delete incidents | Yes | No |
 
 Public registration creates Engineer
+
+## Screenshots
+
+## Screenshots
+
+### Login
+![CloudOps Desk Login](screenshots/login.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Incident Management
+![Incident Management](screenshots/incidents.png)
+
+### Incident Details
+![Incident Details](screenshots/incident-details.png)
+
+### Service Management
+![Service Management](screenshots/services.png)
+
+### Create Service
+![Create Service](screenshots/create-service.png)
