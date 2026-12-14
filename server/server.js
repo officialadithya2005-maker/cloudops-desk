@@ -54,8 +54,12 @@ export async function startServer({
 async function main() {
   try {
     await startServer();
-  } catch {
-    console.error("Backend startup failed; verify configuration and database availability.");
+  } catch (error) {
+    console.error("Backend startup failed:", {
+      name: error?.name,
+      message: error?.message,
+      code: error?.code,
+    });
     process.exitCode = 1;
   }
 }
