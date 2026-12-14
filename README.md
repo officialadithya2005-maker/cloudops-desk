@@ -103,20 +103,26 @@ Public registration creates Engineer
 
 ## Screenshots
 
-### Login
-![CloudOps Desk Login](screenshots/login.png)
+### Login Page
+![Login](screenshots/login.png)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](screenshots/overview.png)
 
 ### Incident Management
-![Incident Management](screenshots/incidents.png)
+![Incidents](screenshots/incidents.png)
 
 ### Incident Details
-![Incident Details](screenshots/incident-details.png)
+![Incident Details](screenshots/incidents_details.png)
 
 ### Service Management
-![Service Management](screenshots/services.png)
+![Services](screenshots/service.png)
 
 ### Create Service
-![Create Service](screenshots/create-service.png)
+![Create Service](screenshots/create_services.png)
+
+## Project Demo
+
+**Working application walkthrough:**
+
+[Watch CloudOps Desk Demo](screenshots/working%20of%20project.mp4)
